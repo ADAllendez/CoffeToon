@@ -1,0 +1,144 @@
+@import 'tailwindcss';
+
+/* ───────────────────────── Design tokens ───────────────────────── */
+@theme {
+  --color-cream: #f5e6c8;
+  --color-cream-light: #fbf3e2;
+  --color-cream-dark: #ead6ae;
+  --color-ink: #171412;
+  --color-roast: #38251d;
+  --color-coral: #d95743;
+  --color-coral-dark: #b9432f;
+  --color-butter: #f2c14e;
+  --color-matcha: #9baf78;
+  --color-sky: #8fbfc9;
+
+  --font-display: 'Shrikhand', 'Georgia', serif;
+  --font-sans: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
+  --font-hand: 'Caveat Brush', 'Comic Sans MS', cursive;
+
+  --shadow-toon-sm: 3px 3px 0 0 var(--color-ink);
+  --shadow-toon: 6px 6px 0 0 var(--color-ink);
+  --shadow-toon-lg: 9px 9px 0 0 var(--color-ink);
+
+  --radius-blob: 30px 22px 34px 20px;
+  --radius-blob-alt: 22px 34px 20px 30px;
+
+  --ease-boing: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-toon-bounce: toon-bounce 2.4s var(--ease-boing) infinite;
+  --animate-wiggle: wiggle 2.8s ease-in-out infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-twinkle: twinkle 1.8s ease-in-out infinite;
+  --animate-spin-slow: spin 70s linear infinite;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-pop: pop 0.45s var(--ease-boing);
+
+  @keyframes toon-bounce {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    25% { transform: translateY(-16px) scale(0.97, 1.04); }
+    50% { transform: translateY(0) scale(1.05, 0.95); }
+    65% { transform: translateY(-5px) scale(0.99, 1.01); }
+    80% { transform: translateY(0) scale(1.01, 0.99); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  @keyframes twinkle {
+    0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.55; }
+    50% { transform: scale(1.05) rotate(20deg); opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.35); }
+    100% { transform: scale(1); }
+  }
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    min-height: 100dvh;
+  }
+  /* Grano de papel vintage sobre todo el sitio */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: 0.09;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.23 0 0 0 0 0.15 0 0 0 0 0.1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection {
+    @apply bg-butter text-ink;
+  }
+  :focus-visible {
+    outline: 3px dashed var(--color-coral);
+    outline-offset: 3px;
+  }
+}
+
+/* ───────────────────────── Utilidades de marca ───────────────────────── */
+@utility toon-title {
+  font-family: var(--font-display);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  -webkit-text-stroke: 0.06em var(--color-ink);
+  paint-order: stroke fill;
+  text-shadow: 0.07em 0.07em 0 var(--color-ink);
+}
+
+@utility halftone {
+  background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 22%, transparent) 1.2px, transparent 1.6px);
+  background-size: 11px 11px;
+}
+
+@utility toon-press {
+  transition:
+    transform 0.18s var(--ease-boing),
+    box-shadow 0.18s var(--ease-boing);
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--shadow-toon-lg);
+  }
+  &:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 0 var(--color-ink);
+  }
+}
+
+/* Las ilustraciones ahora tienen fondo 100% transparente (canal alfa) */
+@utility illo {
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ───────────────────────── Movimiento reducido ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
