@@ -5,8 +5,8 @@ export const site = {
   description:
     'Una cafetería sacada de un dibujo animado de los años 30. Bebidas hechas a tu manera, servidas con una sonrisa enorme.',
   address: 'Belgrano 250, La Rioja',
-  phone: '+54 380444402',
-  whatsapp: '54 380444402',
+  phone: '-',
+  whatsapp: '-',
   email: 'hola@caffetoon.com.ar',
   instagramHandle: '@caffetoon',
   instagramName: 'CaffeToon',
@@ -18,7 +18,7 @@ export const site = {
   socials: [
     { id: 'instagram', label: 'Instagram', handle: '@caffetoon', url: '#redes' },
     { id: 'tiktok', label: 'TikTok', handle: '@caffetoon.ok', url: '#redes' },
-    { id: 'whatsapp', label: 'WhatsApp', handle: '+54 11 1932-2025', url: 'https://wa.me/54 380444402' },
+    { id: 'whatsapp', label: 'WhatsApp', handle: '+54 11 1932-2025', url: '-' },
   ],
   /** Costo fijo de envío en ARS. */
   shippingCost: 1500,
