@@ -8,8 +8,8 @@ const ANIMATIONS = {
 }
 
 /**
- * Personaje ilustrado de CaffeToon (Toony, Don Espresso, Matchi, Granito).
- * Las ilustraciones tienen fondo crema, por eso se funden con `mix-blend-multiply` (utilidad `illo`).
+ * Personaje ilustrado de CoffeToon (Toony, Don Espresso, Matchi, Granito).
+ * Las ilustraciones tienen fondo transparente.
  */
 export default function Mascota({ name, alt = '', animation = 'none', className = '', imgClassName = '', delay = 0 }) {
   const src = getIllustration(name)

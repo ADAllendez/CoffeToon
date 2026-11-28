@@ -1,5 +1,5 @@
 /**
- * Catálogo de CaffeToon — ÚNICA fuente de verdad de productos y precios.
+ * Catálogo de CoffeToon — ÚNICA fuente de verdad de productos y precios.
  * Precios en ARS (ficticios). Para marcar un producto como agotado: `disponible: false`.
  *
  * `grupos`: personalizaciones que aplican a cada bebida (ver personalizaciones.js).

@@ -1,5 +1,5 @@
 const VARIANTS = {
-  primary: 'bg-coral text-ink',
+  primary: 'bg-coral text-cream-light',
   secondary: 'bg-butter text-ink',
   matcha: 'bg-matcha text-ink',
   light: 'bg-cream-light text-ink',

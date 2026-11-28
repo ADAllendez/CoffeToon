@@ -40,7 +40,7 @@ export default function PanelPersonalizador({ product, onAdd, titleId = 'customi
   }
 
   return (
-    <div className="flex max-h-full flex-col">
+    <div>
       {/* Cabecera */}
       <header className={`relative flex items-center gap-3.5 border-b-3 border-ink p-4 sm:gap-4 md:p-5 ${style.soft}`}>
         <div className="h-18 w-18 shrink-0 overflow-hidden rounded-[46%_54%_42%_58%/55%_45%_55%_45%] border-3 border-ink bg-cream shadow-toon-sm sm:h-20 sm:w-20 md:h-24 md:w-24">
@@ -57,7 +57,7 @@ export default function PanelPersonalizador({ product, onAdd, titleId = 'customi
       </header>
 
       {/* Opciones */}
-      <div className="flex-1 space-y-5 overflow-y-auto overscroll-contain p-4 md:p-5">
+      <div className="space-y-5 p-4 md:p-5">
         <AnimatePresence initial={false}>
           {groups.map((group) =>
             isGroupVisible(group, selections) ? (

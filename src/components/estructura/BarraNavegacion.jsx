@@ -99,7 +99,7 @@ export default function BarraNavegacion({ cartCount = 0, onCartClick, activeId: 
         <a
           href="#inicio"
           onClick={(e) => scrollToSection(e, 'inicio')}
-          aria-label="CaffeToon, ir al inicio"
+          aria-label="CoffeToon, ir al inicio"
           className="shrink-0"
         >
           <Logo size="sm" />
@@ -137,7 +137,7 @@ export default function BarraNavegacion({ cartCount = 0, onCartClick, activeId: 
                   animate={{ scale: [0, 1.4, 1] }}
                   exit={{ scale: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="absolute -right-1.5 -top-1.5 grid h-6 min-w-6 place-items-center rounded-full border-2 border-ink bg-coral px-1 text-xs font-extrabold tabular-nums"
+                  className="absolute -right-1.5 -top-1.5 grid h-6 min-w-6 place-items-center rounded-full border-2 border-ink bg-coral px-1 text-xs font-extrabold tabular-nums text-cream-light"
                 >
                   {cartCount}
                 </motion.span>
@@ -151,7 +151,7 @@ export default function BarraNavegacion({ cartCount = 0, onCartClick, activeId: 
             aria-label="Abrir menú"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="grid h-11 w-11 place-items-center rounded-full border-3 border-ink bg-coral shadow-toon-sm sm:h-12 sm:w-12 lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border-3 border-ink bg-coral text-cream-light shadow-toon-sm sm:h-12 sm:w-12 lg:hidden"
           >
             <MenuIcon />
           </button>

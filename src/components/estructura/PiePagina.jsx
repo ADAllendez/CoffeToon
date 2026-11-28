@@ -14,7 +14,7 @@ export default function PiePagina() {
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr_1fr] lg:items-start">
           {/* Columna 1: Marca + Mascotas */}
           <div className="space-y-4">
-            <Logo size="md" inverted label="Caffe" />
+            <Logo size="md" inverted label="Coffe" />
             <p className="max-w-md text-sm leading-relaxed text-cream/85 sm:text-base">
               {site.description}
             </p>
@@ -54,7 +54,7 @@ export default function PiePagina() {
                 size="sm"
                 icon={<InstagramIcon className="h-4 w-4" />}
               >
-                @CaffeToon
+                @CoffeToon
               </BotonToon>
               <BotonToon
                 href="#menu"
@@ -87,7 +87,7 @@ export default function PiePagina() {
         </div>
 
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-cream/20 pt-6 text-center text-xs text-cream/70 sm:flex-row">
-          <p>© {new Date().getFullYear()} CaffeToon · Recién servido desde 1932.</p>
+          <p>© {new Date().getFullYear()} CoffeToon · Recién servido desde 1932.</p>
           <p className="font-hand text-lg text-butter">Hecho con café, tinta gruesa y mucha onda ✦</p>
         </div>
       </div>

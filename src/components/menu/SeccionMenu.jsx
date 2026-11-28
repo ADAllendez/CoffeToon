@@ -3,7 +3,8 @@ import { AnimatePresence } from 'motion/react'
 import { categories, products } from '../../data/menu.js'
 import TarjetaProducto from './TarjetaProducto.jsx'
 import Etiqueta from '../interfaz/Etiqueta.jsx'
-import Mascota from '../marca/Mascota.jsx'
+import CartelPersonaje from '../marca/CartelPersonaje.jsx'
+import FlechaLapiz from '../marca/FlechaLapiz.jsx'
 
 export default function SeccionMenu({ onCustomize }) {
   const [filter, setFilter] = useState('todos')
@@ -11,36 +12,44 @@ export default function SeccionMenu({ onCustomize }) {
   const visible = filter === 'todos' ? products : products.filter((p) => p.categoria === filter)
 
   return (
-    <section id="menu" className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 md:px-8 md:py-20">
-      {/* Cabecera de la carta con personajes */}
-      <div className="mb-8 flex flex-col items-center justify-between gap-6 md:mb-10 md:flex-row md:items-end">
-        <div className="text-center md:text-left">
-          <p className="font-hand text-2xl text-coral-dark md:text-3xl">Elegí tu protagonista</p>
-          <h2 className="toon-title mt-1 text-4xl text-butter sm:text-5xl md:text-6xl">
+    <section id="menu" className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 md:px-8 md:py-14">
+      {/* Cabecera de la carta con Don Espresso y Granito sosteniendo carteles y flechas a lápiz */}
+      <div className="mb-7 flex flex-col items-center justify-between gap-6 lg:mb-9 lg:flex-row lg:items-end">
+        <div className="text-center lg:text-left">
+          <div className="inline-flex items-center gap-2">
+            <span className="-rotate-2 rounded-lg border-2 border-ink bg-butter px-2.5 py-0.5 font-hand text-xl text-ink shadow-toon-sm">
+              ¡Elegí tu protagonista!
+            </span>
+            <FlechaLapiz variant="curva-abajo" className="h-8 w-10 translate-y-1 text-roast" />
+          </div>
+          <h2 className="toon-title mt-2 text-4xl text-coral sm:text-5xl md:text-6xl">
             Nuestra carta
           </h2>
-          <p className="mt-3 max-w-2xl text-base text-roast sm:text-lg">
+          <p className="mt-2.5 max-w-2xl text-base text-roast sm:text-lg">
             {activeCategory
               ? activeCategory.descripcion
-              : 'Todas nuestras bebidas recién salidas del dibujo animado. Tocá “Personalizar pedido” para elegir tamaño, café, leche y endulzante.'}
+              : 'Todas nuestras bebidas recién salidas del dibujo animado. Tocá “Personalizar” para elegir tamaño, café, leche y endulzante.'}
           </p>
         </div>
 
-        {/* Mascotas animando la cabecera del menú */}
-        <div className="flex items-center gap-3 rounded-full border-3 border-ink bg-cream-light px-4 py-2 shadow-toon-sm">
-          <Mascota name="granito" animation="bounce" className="h-14 w-14 shrink-0 sm:h-16 sm:w-16" />
-          <div className="pr-2 text-left">
-            <p className="font-hand text-lg leading-none text-coral-dark">¡Granito recomienda!</p>
-            <p className="text-xs font-bold text-roast sm:text-sm">Probá el doble shot o leche vegetal</p>
-          </div>
-        </div>
+        {/* Cartel animado de Don Espresso señalando los filtros y productos */}
+        <CartelPersonaje
+          mascota="don-espresso"
+          animation="wiggle"
+          badge="Consejo del barista"
+          titulo="¡Filtrá por categoría o armalo a tu medida!"
+          subtitulo="Cada bebida se prepara en el momento"
+          flecha="curva-abajo"
+          flechaPos="abajo"
+          tono="blanco"
+        />
       </div>
 
-      {/* Filtros por categoría */}
+      {/* Filtros por categoría con indicación a lápiz */}
       <div
         role="tablist"
         aria-label="Filtrar por categoría"
-        className="-mx-4 mb-8 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
+        className="-mx-4 mb-7 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"
       >
         <Etiqueta
           as="button"
@@ -72,8 +81,8 @@ export default function SeccionMenu({ onCustomize }) {
         })}
       </div>
 
-      {/* Grilla responsive de productos */}
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      {/* Grilla responsive de productos: 2 columnas desde móvil, 3 en tablet y 4 en desktop */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
         <AnimatePresence mode="popLayout">
           {visible.map((p, i) => (
             <TarjetaProducto key={p.id} product={p} index={i} onCustomize={onCustomize} />

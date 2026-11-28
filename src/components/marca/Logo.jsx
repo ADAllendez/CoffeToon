@@ -12,7 +12,7 @@ export function EmblemaToony({ className = '' }) {
       {src && (
         <img
           src={src}
-          alt="Toony, logotipo de CaffeToon"
+          alt="Toony, logotipo de CoffeToon"
           decoding="async"
           draggable="false"
           className="illo h-[125%] w-[125%] translate-y-[4%] object-cover object-top"
@@ -22,7 +22,7 @@ export function EmblemaToony({ className = '' }) {
   )
 }
 
-export default function Logo({ size = 'md', inverted = false, label = 'Caffe', className = '' }) {
+export default function Logo({ size = 'md', inverted = false, label = 'Coffe', className = '' }) {
   const sizes = {
     sm: { icon: 'h-10 w-10', text: 'text-2xl sm:text-3xl' },
     md: { icon: 'h-13 w-13', text: 'text-3xl sm:text-4xl' },

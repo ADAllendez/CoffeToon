@@ -2,20 +2,28 @@
 
 /* ───────────────────────── Design tokens ───────────────────────── */
 @theme {
-  --color-cream: #f5e6c8;
-  --color-cream-light: #fbf3e2;
-  --color-cream-dark: #ead6ae;
-  --color-ink: #171412;
-  --color-roast: #38251d;
-  --color-coral: #d95743;
-  --color-coral-dark: #b9432f;
-  --color-butter: #f2c14e;
-  --color-matcha: #9baf78;
-  --color-sky: #8fbfc9;
+  /*
+   * Paleta oficial CaffeToon:
+   * - Vainilla (#F8E8C5): Fondo principal
+   * - Menta    (#78A99A): Secciones y tarjetas
+   * - Cereza   (#C94B50): Botones y detalles
+   * - Mostaza  (#F2C65D): Destacados
+   * - Tinta    (#302B29): Textos y contornos
+   */
+  --color-cream: #f8e8c5;
+  --color-cream-light: #fffdf7;
+  --color-cream-dark: #eed8aa;
+  --color-ink: #302b29;
+  --color-roast: #463d39;
+  --color-coral: #c94b50;
+  --color-coral-dark: #a6383c;
+  --color-butter: #f2c65d;
+  --color-matcha: #78a99a;
+  --color-sky: #78a99a;
 
-  --font-display: 'Shrikhand', 'Georgia', serif;
-  --font-sans: 'Outfit Variable', 'Outfit', system-ui, sans-serif;
-  --font-hand: 'Caveat Brush', 'Comic Sans MS', cursive;
+  --font-display: 'Lilita One', 'Shrikhand', 'Georgia', serif;
+  --font-sans: 'Nunito', 'Outfit Variable', system-ui, sans-serif;
+  --font-hand: 'Caveat Brush', 'Nunito', cursive;
 
   --shadow-toon-sm: 3px 3px 0 0 var(--color-ink);
   --shadow-toon: 6px 6px 0 0 var(--color-ink);

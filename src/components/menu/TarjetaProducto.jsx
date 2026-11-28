@@ -23,35 +23,35 @@ export default function TarjetaProducto({ product, index = 0, onCustomize }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.9 }}
       transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-      className={`group relative flex flex-col overflow-hidden rounded-[var(--radius-blob)] border-3 border-ink bg-cream-light shadow-toon transition-[transform,box-shadow] duration-300 ease-[var(--ease-boing)] hover:rotate-0 hover:-translate-y-1.5 hover:shadow-toon-lg ${TILTS[index % TILTS.length]}`}
+      className={`group relative flex flex-col overflow-hidden rounded-[22px] border-2 border-ink bg-cream-light shadow-toon-sm transition-[transform,box-shadow] duration-300 ease-[var(--ease-boing)] hover:rotate-0 hover:-translate-y-1.5 hover:shadow-toon-lg sm:rounded-[var(--radius-blob)] sm:border-3 sm:shadow-toon ${TILTS[index % TILTS.length]}`}
     >
       {/* Escenario de la foto */}
-      <div className={`relative aspect-[5/4] overflow-hidden border-b-3 border-ink ${style.bg}`}>
+      <div className={`relative aspect-[4/3] overflow-hidden border-b-2 border-ink sm:aspect-[5/4] sm:border-b-3 ${style.bg}`}>
         <div className="halftone absolute inset-0 opacity-60" aria-hidden="true" />
-        <div className="absolute inset-[9%] overflow-hidden rounded-[48%_52%_44%_56%/56%_46%_54%_44%] border-3 border-ink bg-cream shadow-toon-sm transition-transform duration-500 ease-[var(--ease-boing)] group-hover:-rotate-2 group-hover:scale-[1.04]">
+        <div className="absolute inset-[8%] overflow-hidden rounded-[48%_52%_44%_56%/56%_46%_54%_44%] border-2 border-ink bg-cream shadow-toon-sm transition-transform duration-500 ease-[var(--ease-boing)] group-hover:-rotate-2 group-hover:scale-[1.04] sm:inset-[9%] sm:border-3">
           <ImagenProducto
             src={getProductImage(product.id)}
-            alt={`${product.nombre} servido en CaffeToon`}
-            className={`h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-boing)] group-hover:scale-110 ${unavailable ? 'grayscale' : ''}`}
+            alt={`${product.nombre} servido en CoffeToon`}
+            className={`h-full w-full object-contain p-1 transition-transform duration-700 ease-[var(--ease-boing)] group-hover:scale-110 ${unavailable ? 'grayscale' : ''}`}
           />
         </div>
 
-        <span className="absolute left-3 top-3 -rotate-3 rounded-md border-2 border-ink bg-cream-light px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider">
+        <span className="absolute left-2 top-2 -rotate-3 rounded border-2 border-ink bg-cream-light px-1.5 py-px text-[9px] font-extrabold uppercase tracking-wider sm:left-3 sm:top-3 sm:rounded-md sm:px-2 sm:py-0.5 sm:text-[11px]">
           {category?.corto}
         </span>
 
         {product.nota && !unavailable && (
-          <span className="absolute right-3 top-2 rotate-6 font-hand text-xl text-ink drop-shadow-[2px_2px_0_var(--color-cream-light)] md:text-2xl">
+          <span className="absolute right-2 top-1.5 rotate-6 font-hand text-sm text-ink drop-shadow-[1.5px_1.5px_0_var(--color-cream-light)] sm:right-3 sm:top-2 sm:text-xl md:text-2xl">
             {product.nota}
           </span>
         )}
 
-        <Destello className="absolute bottom-3 right-4 h-7 w-7 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-        <Destello className="absolute left-5 top-1/2 h-4 w-4 opacity-0 transition-opacity delay-100 duration-300 group-hover:opacity-100" delay={0.4} />
+        <Destello className="absolute bottom-2 right-2.5 h-5 w-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:bottom-3 sm:right-4 sm:h-7 sm:w-7" />
+        <Destello className="absolute left-3 top-1/2 h-3.5 w-3.5 opacity-0 transition-opacity delay-100 duration-300 group-hover:opacity-100 sm:left-5 sm:h-4 sm:w-4" delay={0.4} />
 
         {unavailable && (
           <span className="absolute inset-0 grid place-items-center">
-            <span className="-rotate-12 rounded-lg border-4 border-coral-dark bg-cream-light/90 px-4 py-1 font-display text-2xl text-coral-dark">
+            <span className="-rotate-12 rounded-lg border-3 border-coral-dark bg-cream-light/90 px-2.5 py-0.5 font-display text-lg text-coral-dark sm:border-4 sm:px-4 sm:py-1 sm:text-2xl">
               ¡Agotado!
             </span>
           </span>
@@ -59,24 +59,34 @@ export default function TarjetaProducto({ product, index = 0, onCustomize }) {
       </div>
 
       {/* Info */}
-      <div className="flex flex-1 flex-col gap-3 p-4 md:p-5">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-2xl leading-tight">{product.nombre}</h3>
-          <span className="relative mt-0.5 shrink-0 rotate-2 rounded-md border-2 border-dashed border-ink bg-butter px-2.5 py-1 text-base font-extrabold tabular-nums">
+      <div className="flex flex-1 flex-col gap-1.5 p-2.5 sm:gap-3 sm:p-4 md:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-1 sm:flex-nowrap sm:gap-2">
+          <h3 className="font-display text-base leading-tight sm:text-xl md:text-2xl">{product.nombre}</h3>
+          <span className="relative shrink-0 rotate-2 rounded border-2 border-dashed border-ink bg-butter px-1.5 py-0.5 text-xs font-extrabold tabular-nums sm:mt-0.5 sm:rounded-md sm:px-2.5 sm:py-1 sm:text-base">
             {formatPrice(product.precio)}
           </span>
         </div>
-        <p className="flex-1 text-[0.95rem] leading-snug text-roast/85">{product.descripcion}</p>
+        <p className="flex-1 text-xs leading-snug text-roast/85 sm:text-[0.95rem]">
+          {product.descripcion}
+        </p>
         <BotonToon
           variant={unavailable ? 'light' : 'primary'}
           size="sm"
           fullWidth
-          icon={<SparkIcon className="h-4 w-4" />}
+          icon={<SparkIcon className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />}
           disabled={unavailable}
           onClick={() => onCustomize?.(product)}
           aria-label={`Personalizar pedido de ${product.nombre}`}
+          className="!min-h-8 !px-2 !py-1.5 !text-[11px] sm:!min-h-10 sm:!px-4 sm:!text-sm"
         >
-          {unavailable ? 'Vuelve pronto' : 'Personalizar pedido'}
+          {unavailable ? (
+            'Vuelve pronto'
+          ) : (
+            <>
+              <span className="sm:hidden">Personalizar</span>
+              <span className="hidden sm:inline">Personalizar pedido</span>
+            </>
+          )}
         </BotonToon>
       </div>
     </motion.article>

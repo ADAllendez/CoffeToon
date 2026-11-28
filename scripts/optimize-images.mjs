@@ -244,6 +244,41 @@ function removePaperBackground(data, width, height, channels, { threshold = 48, 
 }
 
 /**
+ * La escalera de la fachada tiene peldaños blancos generados sobre el mismo
+ * papel que el fondo. Al no pertenecer a la estructura, se transparentan para
+ * que el cielo del escenario continúe entre los escalones.
+ */
+function removeCafeteriaStairPaper(rgba, width, height) {
+  const xStart = Math.floor(width * 0.055)
+  const xEnd = Math.floor(width * 0.19)
+  const yStart = Math.floor(height * 0.62)
+  const yEnd = Math.floor(height * 0.88)
+
+  for (let y = yStart; y < yEnd; y++) {
+    for (let x = xStart; x < xEnd; x++) {
+      const i = (y * width + x) * 4
+      const r = rgba[i]
+      const g = rgba[i + 1]
+      const b = rgba[i + 2]
+      const isPaperWhite = r > 228 && g > 228 && b > 220 && Math.max(r, g, b) - Math.min(r, g, b) < 28
+
+      if (isPaperWhite) rgba[i + 3] = 0
+    }
+  }
+}
+
+/** El JPG original conserva una guía oscura sobre el borde del lienzo. */
+function removeCafeteriaCanvasGuide(rgba, width, height) {
+  const margin = 10
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (x >= margin && x < width - margin && y >= margin && y < height - margin) continue
+      rgba[(y * width + x) * 4 + 3] = 0
+    }
+  }
+}
+
+/**
  * Encuentra el espacio libre (gap) entre los pies/sombra del personaje y el rótulo de texto inferior.
  */
 async function findCropBottom(filePath) {
@@ -299,6 +334,11 @@ for (const file of illoFiles) {
     holeThreshold: 22,
     softMargin: 18,
   })
+
+  if (baseName === 'cafeteria') {
+    removeCafeteriaStairPaper(rgba, info.width, info.height)
+    removeCafeteriaCanvasGuide(rgba, info.width, info.height)
+  }
 
   const outInfo = await sharp(rgba, {
     raw: { width: info.width, height: info.height, channels: 4 },
