@@ -5,7 +5,4 @@ dist
 !.env.example
 *.log
 .DS_Store
-src/assets/
-assets/
-design/
 
